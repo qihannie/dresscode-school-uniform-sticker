@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#282723">
+<title>Dress Code · Caany 的校服贴纸</title>
+<style>/* CSS */</style>
+</head>
+<body>
+<main id="stage" aria-label="Caany 的校服贴纸">
+  <!-- Use the original scans as ink masks. The green marker is separated by
+       chroma, the pen by darkness, and the dry brush uses a softer falloff. -->
+  <svg class="inks" width="0" height="0" aria-hidden="true">
+    <defs>
+      <filter id="greenInk" color-interpolation-filters="sRGB">
+        <feColorMatrix values="0 0 0 .831 0  0 0 0 1 0  0 0 0 .22 0  -2.35 4.7 -2.35 -.09 0"/>
+      </filter>
+      <filter id="limeInk" color-interpolation-filters="sRGB">
+        <feColorMatrix values="0 0 0 .831 0  0 0 0 1 0  0 0 0 .22 0  0 -2.32 0 1.58 0"/>
+      </filter>
+      <filter id="whiteInk" color-interpolation-filters="sRGB">
+        <feColorMatrix values="0 0 0 1 0  0 0 0 1 0  0 0 0 1 0  0 -2.32 0 1.58 0"/>
+      </filter>
+      <filter id="brushInk" color-interpolation-filters="sRGB">
+        <feColorMatrix values="0 0 0 1 0  0 0 0 1 0  0 0 0 1 0  0 -1.83 0 1.16 0"/>
+      </filter>
+      <image id="markerScan" width="469" height="649" href="{{marker}}"/>
+      <image id="penScan" width="269" height="548" href="{{stars}}"/>
+      <image id="tailsScan" width="364" height="344" href="{{streaks}}"/>
+      <symbol id="flash" viewBox="56 40 184 240"><use href="#markerScan" filter="url(#greenInk)"/></symbol>
+      <symbol id="glint" viewBox="330 235 92 108"><use href="#markerScan" filter="url(#greenInk)"/></symbol>
+      <symbol id="filled" viewBox="116 364 253 261"><use href="#markerScan" filter="url(#greenInk)"/></symbol>
+      <symbol id="penned" viewBox="46 35 194 153"><use href="#penScan"/></symbol>
+      <symbol id="outline" viewBox="0 301 267 238"><use href="#penScan"/></symbol>
+      <symbol id="trails" viewBox="0 14 322 271">
+        <use href="#tailsScan" filter="url(#whiteInk)" clip-path="polygon(0 40px, 90px 14px, 322px 14px, 322px 285px, 0 285px)"/>
+      </symbol>
+      <symbol id="trail" viewBox="20 164 242 120"><use href="#tailsScan" filter="url(#whiteInk)"/></symbol>
+      <symbol id="brush" viewBox="17 14 145 139"><image width="203" height="166" filter="url(#brushInk)" href="{{rays}}"/></symbol>
+    </defs>
+  </svg>
+  <div id="photos" aria-hidden="true"></div>
+  <div class="light"></div>
+  <svg class="logo" viewBox="0 0 1415 482" role="img" aria-label="Dress Code">
+    <defs>
+      <image id="wordmark" width="1415" height="482" href="{{dresscode}}"/>
+      <!-- Key the gray backing at the perimeter. Keep the ink and pink paint opaque. -->
+      <filter id="paperEdge" color-interpolation-filters="sRGB">
+        <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  .81 .81 0 0 -.353"/>
+      </filter>
+      <mask id="paperMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1415" height="482">
+        <use href="#wordmark" filter="url(#paperEdge)"/>
+        <path fill="white" d="M43 275L78 206 175 163 202 77 260 87 385 102 550 126 800 115 974 75 1305 78 1368 115 1370 294 1260 395 1190 409 610 416 127 416 53 364Z"/>
+      </mask>
+    </defs>
+    <use href="#wordmark" mask="url(#paperMask)"/>
+  </svg>
+  <div id="figure">
+    <button id="hit" aria-label="拖动或点击校服贴纸"></button>
+    <div id="sheet">
+      <canvas id="art" width="900" height="1500" aria-hidden="true"></canvas>
+      <button id="tab" hidden aria-label="向任意方向拖动绿色页签">
+        <span class="flag" aria-hidden="true"></span>
+      </button>
+    </div>
+    <svg id="marks" viewBox="0 0 145 139" aria-hidden="true">
+      <use href="#brush" width="145" height="139"/>
+    </svg>
+    <svg id="sparks" viewBox="0 0 300 500" aria-hidden="true">
+      <g class="lookA">
+        <use href="#filled" x="9" y="69" width="52" height="54"/>
+        <use href="#outline" x="226" y="300" width="61" height="55" filter="url(#limeInk)"/>
+        <use href="#trails" x="214" y="47" width="72" height="61" transform="rotate(-12 250 77)"/>
+        <use href="#glint" x="35" y="276" width="25" height="30"/>
+      </g>
+      <g class="lookB">
+        <use href="#penned" x="15" y="98" width="57" height="45" filter="url(#limeInk)"/>
+        <use href="#flash" x="243" y="208" width="39" height="51"/>
+        <use href="#brush" x="227" y="42" width="43" height="41" transform="rotate(42 248 62)"/>
+        <use href="#trail" x="16" y="295" width="70" height="35" transform="rotate(-18 51 312)"/>
+      </g>
+      <g class="lookC">
+        <use href="#flash" x="28" y="90" width="39" height="50"/>
+        <use href="#glint" x="62" y="71" width="20" height="24"/>
+        <use href="#filled" x="226" y="276" width="54" height="56"/>
+        <use href="#outline" x="20" y="324" width="54" height="48" filter="url(#whiteInk)"/>
+        <use href="#trails" x="215" y="65" width="73" height="62"/>
+      </g>
+    </svg>
+  </div>
+  <div id="grain"></div>
+  <div class="sr" aria-live="polite" id="status"></div>
+</main>
+<!-- Sound: keweldog, tearing paper4.wav (CC0), trimmed and processed.
+     https://freesound.org/people/keweldog/sounds/181773/ -->
+<script>
+'use strict';
+/* JS */
+</script>
+</body>
+</html>
